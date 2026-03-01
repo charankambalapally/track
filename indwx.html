@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Healthcare App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h2>Create Your Account</h2>
+
+    <input type="email" placeholder="Email">
+    <input type="password" placeholder="Password">
+
+    <button onclick="nextPage(2)">Next →</button>
+</div>
+
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h2>Patient Details</h2>
+
+    <input type="text" placeholder="Name">
+    <input type="number" placeholder="Age">
+
+    <select>
+        <option>Gender</option>
+        <option>other</option>
+        <option>Male</option>
+        <option>Female</option>
+    </select>
+
+    <select>
+        <option>Blood Group</option>
+        <option>A+</option>
+        <option>A-</option>
+        <option>B+</option>
+        <option>B-</option>
+        <option>O+</option>
+        <option>O-</option>
+        <option>AB+</option>
+        <option>AB-</option>
+    </select>
+
+    <h4>Previous Diagnosis</h4>
+
+    <div id="diagnosisList">
+        <input type="text" placeholder="Diagnosis">
+    </div>
+
+    <button onclick="addDiagnosis()">+ Add More</button>
+
+    <div class="navBtns">
+        <button class="back" onclick="nextPage(1)">← Back</button>
+        <button onclick="nextPage(3)">Submit →</button>
+    </div>
+</div>
+
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+
+<h2>Select Service</h2>
+
+<button onclick="showUpload()">Upload Image</button>
+<button onclick="showDoctors()">Consult Doctor</button>
+
+<!-- Upload Section -->
+<div id="uploadSection" class="hidden uploadBox">
+
+    <h3>Upload Medical Image</h3>
+
+    <label class="uploadArea">
+        Click to Upload Image
+        <input type="file"
+        accept=".jpg,.jpeg,.png,.dcm"
+        onchange="showFileName(this)">
+    </label>
+
+    <p id="fileName"></p>
+
+    <button class="analyseBtn">
+        Analyse Image
+    </button>
+
+</div>
+
+
+<!-- Doctor Section -->
+<div id="doctorSection" class="hidden">
+
+<div class="doctor">
+<h4>Cardiology</h4>
+<p>Dr. Ramesh</p>
+<p>Experience: 10 Years</p>
+</div>
+
+<div class="doctor">
+<h4>Neurology</h4>
+<p>Dr. Priya</p>
+<p>Experience: 8 Years</p>
+</div>
+
+<div class="doctor">
+<h4>Dermatology</h4>
+<p>Dr. Sneha</p>
+<p>Experience: 7 Years</p>
+</div>
+
+</div>
+
+<div class="navBtns">
+<button class="back" onclick="nextPage(2)">← Back</button>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
